@@ -1,0 +1,126 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Scanner;
+
+class Book {
+    int id;
+    String title;
+    String author;
+    boolean isIssued;
+
+    Book(int id, String title, String author) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.isIssued = false;
+    }
+
+    void display() {
+        String status = isIssued ? "Issued" : "Available";
+        System.out.println("ID: " + id + " | Title: " + title + " | Author: " + author + " | Status: " + status);
+    }
+}
+
+public class LibraryManagementSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Book> bookList = new ArrayList<>();
+        HashMap<Integer, Book> bookMap = new HashMap<>();
+
+        System.out.println("=== Library Management System ===");
+        System.out.println("Student: Sarthak Dattatray Bodke | Roll No: CR2144 | Batch: G3");
+
+        int choice;
+        do {
+            System.out.println("\n1. Add Book");
+            System.out.println("2. View All Books");
+            System.out.println("3. Search Book by ID");
+            System.out.println("4. Issue Book");
+            System.out.println("5. Return Book");
+            System.out.println("6. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Book ID: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+                    if (bookMap.containsKey(id)) {
+                        System.out.println("Book ID already exists!");
+                        break;
+                    }
+                    System.out.print("Enter Book Title: ");
+                    String title = sc.nextLine();
+                    System.out.print("Enter Author Name: ");
+                    String author = sc.nextLine();
+
+                    Book newBook = new Book(id, title, author);
+                    bookList.add(newBook);
+                    bookMap.put(id, newBook);
+                    System.out.println("Book added successfully!");
+                    break;
+
+                case 2:
+                    if (bookList.isEmpty()) {
+                        System.out.println("No books in the library.");
+                    } else {
+                        System.out.println("\n--- Library Book Catalog ---");
+                        for (Book b : bookList) {
+                            b.display();
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter Book ID to search: ");
+                    int searchId = sc.nextInt();
+                    Book found = bookMap.get(searchId);
+                    if (found != null) {
+                        found.display();
+                    } else {
+                        System.out.println("Book not found!");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter Book ID to issue: ");
+                    int issueId = sc.nextInt();
+                    Book issueBook = bookMap.get(issueId);
+                    if (issueBook == null) {
+                        System.out.println("Book not found!");
+                    } else if (issueBook.isIssued) {
+                        System.out.println("Book is already issued!");
+                    } else {
+                        issueBook.isIssued = true;
+                        System.out.println("Book issued successfully!");
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("Enter Book ID to return: ");
+                    int returnId = sc.nextInt();
+                    Book returnBook = bookMap.get(returnId);
+                    if (returnBook == null) {
+                        System.out.println("Book not found!");
+                    } else if (!returnBook.isIssued) {
+                        System.out.println("Book was not issued!");
+                    } else {
+                        returnBook.isIssued = false;
+                        System.out.println("Book returned successfully!");
+                    }
+                    break;
+
+                case 6:
+                    System.out.println("Exiting Library Management System...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+        } while (choice != 6);
+
+        sc.close();
+    }
+}
